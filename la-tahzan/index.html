@@ -1,1 +1,2279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Be Sad (La Tahzan) — Family Study Sanctuary</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #faf7f2;
+      --card-bg: #ffffff;
+      --teal-deep: #0f4c4c;
+      --teal-mid: #115e59;
+      --gold: #b45309;
+      --border: #e7e0d5;
+      --text-main: #1f2937;
+    }
 
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Subtle geometric pattern hero */
+    .hero-bg {
+      background: linear-gradient(135deg, #0b3535 0%, #0f4c4c 52%, #135d58 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.09;
+      background-image: radial-gradient(#fbbf24 1px, transparent 1px), radial-gradient(#ffffff 1px, transparent 1px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+      pointer-events: none;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective {
+      perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Smooth tab panel fade */
+    .panel-animate {
+      animation: fadeSlide 0.28s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mind map node connectors */
+    .branch-children {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    .branch-children::before {
+      content: "";
+      position: absolute;
+      left: 0.625rem;
+      top: 0;
+      bottom: 0.85rem;
+      width: 2px;
+      background: #d6cdc0;
+    }
+    .branch-child {
+      position: relative;
+    }
+    .branch-child::before {
+      content: "";
+      position: absolute;
+      left: -0.875rem;
+      top: 50%;
+      width: 0.875rem;
+      height: 2px;
+      background: #d6cdc0;
+    }
+
+    /* Modal scroll polish */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid #d97706;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#0d3f3f]/95 backdrop-blur-md text-white border-b border-white/10 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Home Link -->
+      <button type="button" data-tab="home" class="brand-home-btn flex items-center gap-2.5 text-left shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300 group-hover:bg-amber-400/30 transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+        </span>
+        <div class="leading-tight hidden sm:block">
+          <div class="font-serif-display font-bold text-sm tracking-tight text-white">Don't Be Sad</div>
+          <div class="text-[10px] uppercase tracking-wider text-teal-200">La Tahzan · Family Guide</div>
+        </div>
+      </button>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-1">
+        <button
+          type="button"
+          data-tab="home"
+          class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-teal-900 shadow-sm"
+        >
+          <i data-lucide="home" class="w-3.5 h-3.5"></i>
+          Home
+        </button>
+        <button
+          type="button"
+          data-tab="summary"
+          class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-teal-100 hover:bg-white/10"
+        >
+          <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i>
+          Book Summary
+        </button>
+        <button
+          type="button"
+          data-tab="mindmap"
+          class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-teal-100 hover:bg-white/10"
+        >
+          <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+          Mind Map
+        </button>
+        <button
+          type="button"
+          data-tab="flashcards"
+          class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-teal-100 hover:bg-white/10"
+        >
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          Flashcards
+          <span id="tab-mastery-badge" class="hidden md:inline-block ml-0.5 text-[11px] px-1.5 py-0.5 rounded-full bg-teal-950/50 text-teal-100">0/8</span>
+        </button>
+        <button
+          type="button"
+          data-tab="quiz"
+          class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-teal-100 hover:bg-white/10"
+        >
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+          Quiz
+          <span id="tab-quiz-badge" class="hidden md:inline-block ml-0.5 text-[11px] px-1.5 py-0.5 rounded-full bg-teal-950/50 text-teal-100">20 Qs</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full">
+
+    <!-- ===================================== -->
+    <!-- LANDING PAGE (HOME)                   -->
+    <!-- ===================================== -->
+    <section id="panel-home" class="panel-animate">
+      <!-- Hero Section -->
+      <div class="hero-bg text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Left: Title, Author & CTAs -->
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-amber-300 bg-white/10 border border-white/15 px-3 py-1 rounded-full mb-5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                Family AI Class · Study Website
+              </div>
+              <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
+                Don't Be Sad
+                <span class="block text-2xl sm:text-3xl font-normal italic text-teal-200 mt-2">(Arabic: La Tahzan)</span>
+              </h1>
+              <p class="text-base sm:text-lg text-teal-100 mt-4 font-medium">
+                By <span class="text-white font-semibold">Dr. 'A'id ibn 'Abdullah al-Qarni</span>
+                <span class="text-teal-300"> · </span>
+                <span class="text-sm text-teal-200">Translated by Faisal ibn Muhammad Shafeeq</span>
+              </p>
+
+              <div class="flex flex-wrap gap-2 mt-4 text-xs text-teal-100">
+                <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">IIPH · 4th Edition (2011)</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">464 Pages</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">ISBN 978-603-501-125-9</span>
+              </div>
+
+              <div class="mt-8 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  data-jump="summary"
+                  class="jump-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-teal-950 font-bold text-sm shadow-lg shadow-black/20 transition"
+                >
+                  <i data-lucide="scroll-text" class="w-4 h-4"></i>
+                  Explore Book Summary
+                </button>
+                <button
+                  type="button"
+                  data-jump="quiz"
+                  class="jump-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm transition"
+                >
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  Take the 20-Question Quiz
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Dedicated Family Message Card -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-6 sm:p-7 shadow-2xl">
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300 mb-3">
+                  <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                  A Note for Our Family
+                </div>
+                <p class="font-serif-display text-lg sm:text-xl italic text-white leading-relaxed">
+                  For Labeeb Family using AI we can summarize book and learn faster. In this book the author discusses about how we can cope up with grief which is very relevant in this age.
+                </p>
+                <div class="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between text-xs text-amber-200 font-medium">
+                  <span>“Do not grieve; indeed, Allah is with us.”</span>
+                  <span class="text-teal-200">Qur'an 9:40</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Landing Page Feature Portals -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <div class="text-xs font-semibold uppercase tracking-wider text-amber-700">Inside This Study Guide</div>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            Four Ways to Learn &amp; Reflect Together
+          </h2>
+          <p class="text-sm text-slate-600 mt-2">
+            Built for our Family AI Class to show how a single source brief can become a complete interactive learning website.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button
+            type="button"
+            data-jump="summary"
+            class="jump-btn text-left bg-white rounded-2xl border border-[#e7e0d5] p-5 shadow-sm hover:shadow-md hover:border-teal-400 transition group flex flex-col justify-between"
+          >
+            <div>
+              <span class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 flex items-center justify-center mb-3.5 group-hover:bg-teal-700 group-hover:text-white transition">
+                <i data-lucide="scroll-text" class="w-5 h-5"></i>
+              </span>
+              <h3 class="font-bold text-slate-900 text-base">Book Summary</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Click any of the 6 core themes to open a full 1-page summary with Qur'an and Hadith references.
+              </p>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-teal-800 inline-flex items-center gap-1">
+              Open summaries <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-jump="mindmap"
+            class="jump-btn text-left bg-white rounded-2xl border border-[#e7e0d5] p-5 shadow-sm hover:shadow-md hover:border-amber-400 transition group flex flex-col justify-between"
+          >
+            <div>
+              <span class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center mb-3.5 group-hover:bg-amber-600 group-hover:text-white transition">
+                <i data-lucide="git-branch" class="w-5 h-5"></i>
+              </span>
+              <h3 class="font-bold text-slate-900 text-base">Mind Map</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Expand the 4 main pillars visually and click any topic to read takeaways and citations.
+              </p>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-amber-800 inline-flex items-center gap-1">
+              Explore map <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-jump="flashcards"
+            class="jump-btn text-left bg-white rounded-2xl border border-[#e7e0d5] p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition group flex flex-col justify-between"
+          >
+            <div>
+              <span class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-center mb-3.5 group-hover:bg-emerald-600 group-hover:text-white transition">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </span>
+              <h3 class="font-bold text-slate-900 text-base">Flashcards</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Flip 8 study cards with keyboard support, shuffle mode, and a live mastery tracker.
+              </p>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-emerald-800 inline-flex items-center gap-1">
+              Practice cards <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-jump="quiz"
+            class="jump-btn text-left bg-white rounded-2xl border border-[#e7e0d5] p-5 shadow-sm hover:shadow-md hover:border-teal-400 transition group flex flex-col justify-between"
+          >
+            <div>
+              <span class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center mb-3.5 group-hover:bg-teal-800 group-hover:text-white transition">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </span>
+              <h3 class="font-bold text-slate-900 text-base">2-Level Quiz</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Test understanding with 20 questions—10 Beginner and 10 Advanced—with instant scoring.
+              </p>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-teal-800 inline-flex items-center gap-1">
+              Start quiz <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </button>
+        </div>
+
+        <!-- Grounded Brief Strip -->
+        <div class="mt-8 rounded-2xl bg-white border border-[#e7e0d5] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-800">Simple Family Reading Habit</div>
+            <p class="text-sm text-slate-700 mt-1 max-w-2xl">
+              Try reading one theme card together each evening—then flip 2 flashcards or answer a quiz question as a family check-in. No rushing, just steady calm and reflection.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-jump="summary"
+            class="jump-btn shrink-0 px-4 py-2.5 rounded-xl bg-teal-900 text-white text-xs font-semibold hover:bg-teal-800 transition"
+          >
+            Open Theme 1 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- TAB: BOOK SUMMARY                     -->
+    <!-- ===================================== -->
+    <section id="panel-summary" class="hidden panel-animate max-w-5xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+      <!-- Synthesis Overview Card -->
+      <div class="bg-white rounded-2xl border border-[#e7e0d5] shadow-sm p-5 sm:p-6">
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 mb-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Executive Synthesis
+        </div>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-slate-900">
+          What <em>Don't Be Sad</em> Teaches
+        </h2>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mt-3">
+          Written by Dr. 'A'id ibn 'Abdullah al-Qarni (PhD in Hadith Sciences), <strong>Don't Be Sad (La Tahzan)</strong> is a collection of short spiritual and practical essays that blend Qur'anic verses, Prophetic traditions (Sunnah), and historical anecdotes from both Muslim and non-Muslim figures [S1, S2, S3]. Rather than promising a life free of hardship, the book offers a faith-grounded mindset to replace grief, regret, and future anxiety with inner equilibrium, gratitude, and purposeful action [S1, S2, S4].
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+          <div class="p-3.5 rounded-xl bg-[#f4f9f8] border border-teal-100">
+            <div class="text-xs font-semibold text-teal-900 uppercase tracking-wide">Core Thesis</div>
+            <p class="text-xs sm:text-sm text-teal-950/90 mt-1 leading-relaxed">
+              Sadness cannot undo the past or secure the future; peace comes from living within today and trusting Allah.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70">
+            <div class="text-xs font-semibold text-amber-900 uppercase tracking-wide">For Teens in the AI Era</div>
+            <p class="text-xs sm:text-sm text-amber-950/90 mt-1 leading-relaxed">
+              Protect attention from comparison and endless feeds; anchor your identity in faith, character, and steady effort.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Balanced Note</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+              Faith practices (<em>du'a</em>, <em>dhikr</em>) work alongside seeking qualified medical or counseling support when needed.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clickable Core Themes, Topics & Remedies Grid -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="compass" class="w-4 h-4 text-teal-700"></i>
+            Core Themes, Topics &amp; Remedies
+          </h3>
+          <span class="text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full self-start sm:self-auto">
+            Click any card to open its 1-page summary
+          </span>
+        </div>
+        <div id="summary-themes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Filterable Scriptural References -->
+      <div class="bg-white rounded-2xl border border-[#e7e0d5] shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="book-marked" class="w-4 h-4 text-amber-600"></i>
+              Qur'anic Ayah &amp; Prophetic Hadith References
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Key verses and narrations connected to the book's central themes of hope, patience, gratitude, and calm.
+            </p>
+          </div>
+          <div class="inline-flex rounded-lg bg-stone-100 p-1 border border-stone-200 self-start sm:self-auto">
+            <button type="button" data-ref-filter="all" class="ref-filter-btn px-3 py-1 rounded-md text-xs font-semibold bg-white text-teal-900 shadow-sm transition">
+              All
+            </button>
+            <button type="button" data-ref-filter="quran" class="ref-filter-btn px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Qur'an
+            </button>
+            <button type="button" data-ref-filter="hadith" class="ref-filter-btn px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Hadith
+            </button>
+          </div>
+        </div>
+
+        <div id="summary-refs-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- TAB: MIND MAP                         -->
+    <!-- ===================================== -->
+    <section id="panel-mindmap" class="hidden panel-animate max-w-5xl mx-auto px-4 sm:px-6 py-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">Interactive Mind Map</h2>
+          <p class="text-sm text-slate-600">Click any pillar to expand or collapse it, and click any topic to read its summary and source citations.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-expand-all" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-stone-300 text-slate-700 hover:bg-stone-50 transition">
+            Expand All
+          </button>
+          <button id="btn-collapse-all" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-stone-300 text-slate-700 hover:bg-stone-50 transition">
+            Collapse All
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#e7e0d5] shadow-sm p-4 sm:p-5">
+          <button
+            type="button"
+            id="root-node-btn"
+            class="w-full text-left p-4 rounded-xl bg-gradient-to-r from-teal-900 to-teal-700 text-white shadow-sm hover:shadow transition flex items-center justify-between gap-3"
+          >
+            <div>
+              <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Central Thesis</div>
+              <div class="font-serif-display text-lg font-bold mt-0.5">Don't Be Sad (La Tahzan)</div>
+              <div class="text-xs text-teal-100 mt-1">Replace grief, regret &amp; anxiety with equilibrium, gratitude &amp; action</div>
+            </div>
+            <span class="shrink-0 w-9 h-9 rounded-full bg-white/15 flex items-center justify-center">
+              <i data-lucide="compass" class="w-5 h-5 text-amber-200"></i>
+            </span>
+          </button>
+
+          <div id="mindmap-pillars" class="mt-4 space-y-3"></div>
+        </div>
+
+        <aside class="lg:col-span-5 bg-white rounded-2xl border border-[#e7e0d5] shadow-sm p-5 lg:sticky lg:top-24">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 mb-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span id="detail-badge">Central Theme</span>
+          </div>
+          <h3 id="detail-title" class="text-xl font-bold text-slate-900 leading-snug">Don't Be Sad (La Tahzan)</h3>
+          <p id="detail-summary" class="text-sm text-slate-600 leading-relaxed mt-3"></p>
+
+          <div class="mt-4 p-3.5 rounded-xl bg-[#f4f9f8] border border-teal-100">
+            <div class="text-xs font-semibold text-teal-900 mb-1 flex items-center gap-1.5">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-600"></i>
+              Key Takeaway for Family &amp; Daily Life
+            </div>
+            <p id="detail-takeaway" class="text-xs sm:text-sm text-teal-950/90 leading-relaxed"></p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-stone-200 flex items-center justify-between text-xs text-slate-500">
+            <span>Verified Brief Citations</span>
+            <span id="detail-citations" class="font-semibold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-full"></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- TAB: FLASHCARDS                       -->
+    <!-- ===================================== -->
+    <section id="panel-flashcards" class="hidden panel-animate max-w-5xl mx-auto px-4 sm:px-6 py-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">Flippable Flashcards</h2>
+          <p class="text-sm text-slate-600">Click the card (or press <kbd class="px-1.5 py-0.5 text-xs bg-white border border-stone-300 rounded">Space</kbd>) to flip. Use <kbd class="px-1.5 py-0.5 text-xs bg-white border border-stone-300 rounded">←</kbd> / <kbd class="px-1.5 py-0.5 text-xs bg-white border border-stone-300 rounded">→</kbd> to switch cards.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-shuffle-cards" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-stone-300 text-slate-700 hover:bg-stone-50 transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            Shuffle
+          </button>
+          <button id="btn-reset-cards" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-stone-300 text-slate-700 hover:bg-stone-50 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            Reset Mastery
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#e7e0d5] p-4 mb-5 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-600 mb-2">
+          <span id="card-position-label">Card 1 of 8</span>
+          <span id="card-mastery-label" class="text-teal-800 font-semibold">0 of 8 mastered</span>
+        </div>
+        <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+          <div id="card-progress-bar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div class="perspective">
+          <div id="flashcard" class="flip-card cursor-pointer select-none" role="button" tabindex="0" aria-label="Flip flashcard">
+            <div class="flip-card-inner">
+              <div class="flip-face bg-white border-2 border-[#e7e0d5] shadow-md p-6 sm:p-8">
+                <div class="flex items-center justify-between">
+                  <span id="card-category" class="text-xs font-semibold uppercase tracking-wider text-teal-800 bg-teal-50 px-2.5 py-1 rounded-full">Core Pillar</span>
+                  <span id="card-known-pill" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full inline-flex items-center gap-1">
+                    <i data-lucide="check" class="w-3 h-3"></i> Known
+                  </span>
+                </div>
+                <div class="text-center my-6">
+                  <p id="card-front" class="font-serif-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></p>
+                </div>
+                <div class="text-center text-xs text-slate-400 flex items-center justify-center gap-1.5">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  Tap to reveal answer
+                </div>
+              </div>
+
+              <div class="flip-face flip-back bg-gradient-to-br from-teal-900 to-teal-800 text-white border-2 border-teal-700 shadow-md p-6 sm:p-8">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Answer</span>
+                  <span id="card-citations" class="text-xs font-medium text-teal-100 bg-white/10 px-2 py-0.5 rounded-full"></span>
+                </div>
+                <div class="my-5 text-center">
+                  <p id="card-back" class="text-base sm:text-lg text-white leading-relaxed"></p>
+                </div>
+                <div class="text-center text-xs text-teal-200 flex items-center justify-center gap-1.5">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  Tap to flip back
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <button id="btn-prev-card" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm font-medium text-slate-700 hover:bg-stone-50 transition shadow-sm">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            Previous
+          </button>
+
+          <button id="btn-toggle-known" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm font-semibold text-amber-900 hover:bg-amber-100 transition shadow-sm">
+            <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+            <span id="btn-known-text">Mark as Known</span>
+          </button>
+
+          <button id="btn-next-card" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-700 text-sm font-semibold text-white hover:bg-teal-800 transition shadow-sm">
+            Next
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="card-dots" class="mt-5 flex items-center justify-center gap-1.5 flex-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- TAB: QUIZ (20 QUESTIONS: 2 LEVELS)    -->
+    <!-- ===================================== -->
+    <section id="panel-quiz" class="hidden panel-animate max-w-5xl mx-auto px-4 sm:px-6 py-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">Knowledge Check (20 Questions)</h2>
+          <p class="text-sm text-slate-600">Choose <strong>Beginner</strong> (10 core questions) or <strong>Advanced</strong> (10 Qur'an, Hadith &amp; synthesis questions).</p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#e7e0d5] text-sm font-semibold text-teal-900 shadow-sm">
+          <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
+          Score: <span id="quiz-live-score">0</span> / 10
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto mb-5 grid grid-cols-2 gap-3">
+        <button type="button" data-level="beginner" class="level-btn p-3.5 rounded-xl border-2 text-left transition flex items-center justify-between gap-2 bg-teal-50 border-teal-600 shadow-sm">
+          <div>
+            <div class="text-sm font-bold text-teal-950 flex items-center gap-1.5">
+              <i data-lucide="sprout" class="w-4 h-4 text-teal-700"></i>
+              Beginner
+            </div>
+            <div class="text-xs text-teal-800/80 mt-0.5">10 questions · Core themes &amp; pillars</div>
+          </div>
+          <span id="badge-beginner" class="text-xs font-bold px-2 py-0.5 rounded-full bg-white text-teal-800 border border-teal-200">0/10</span>
+        </button>
+
+        <button type="button" data-level="advanced" class="level-btn p-3.5 rounded-xl border-2 text-left transition flex items-center justify-between gap-2 bg-white border-stone-200 hover:border-amber-400">
+          <div>
+            <div class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="flame" class="w-4 h-4 text-amber-600"></i>
+              Advanced
+            </div>
+            <div class="text-xs text-slate-500 mt-0.5">10 questions · Ayah, Hadith &amp; nuance</div>
+          </div>
+          <span id="badge-advanced" class="text-xs font-bold px-2 py-0.5 rounded-full bg-stone-100 text-slate-600 border border-stone-200">0/10</span>
+        </button>
+      </div>
+
+      <div id="quiz-active" class="max-w-2xl mx-auto bg-white rounded-2xl border border-[#e7e0d5] shadow-sm p-5 sm:p-7">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-2">
+          <span id="quiz-step-label">Beginner · Question 1 of 10</span>
+          <span id="quiz-pillar-tag" class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold"></span>
+        </div>
+        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden mb-5">
+          <div id="quiz-progress-bar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 10%;"></div>
+        </div>
+
+        <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-5"></h3>
+
+        <div id="quiz-options" class="space-y-3"></div>
+
+        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl border text-sm leading-relaxed"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <button id="btn-quiz-reset-level" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 underline decoration-stone-300">
+            Restart this level
+          </button>
+          <button id="btn-quiz-next" type="button" disabled class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-teal-800 transition shadow-sm">
+            <span id="btn-quiz-next-text">Next Question</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-results" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-[#e7e0d5] shadow-sm p-6 sm:p-8">
+        <div class="text-center pb-6 border-b border-stone-200">
+          <div class="w-16 h-16 mx-auto rounded-full bg-amber-50 border-2 border-amber-300 flex items-center justify-center mb-3">
+            <i data-lucide="trophy" class="w-8 h-8 text-amber-600"></i>
+          </div>
+          <div id="results-level-label" class="text-xs font-semibold uppercase tracking-wider text-teal-800">Beginner Level Complete</div>
+          <h3 id="results-score-title" class="font-serif-display text-3xl font-bold text-slate-900 mt-1">0 / 10 (0%)</h3>
+          <p id="results-message" class="text-sm text-slate-600 mt-2 max-w-md mx-auto"></p>
+        </div>
+
+        <div class="mt-5">
+          <h4 class="text-sm font-bold text-slate-800 mb-3">Question Review</h4>
+          <div id="results-review" class="space-y-3"></div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button id="btn-quiz-restart" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-slate-800 text-sm font-semibold hover:bg-stone-50 transition shadow-sm">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            Retake Level
+          </button>
+          <button id="btn-quiz-switch-level" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 transition shadow-sm">
+            <span id="btn-quiz-switch-text">Try Advanced Level</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 1-PAGE TOPIC SUMMARY MODAL -->
+  <div id="topic-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-[#faf7f2] w-full max-w-3xl rounded-2xl border border-[#e7e0d5] shadow-2xl my-auto overflow-hidden panel-animate">
+      <!-- Modal Top Bar -->
+      <div id="modal-header" class="bg-gradient-to-r from-teal-900 to-teal-800 text-white px-5 sm:px-7 py-5 flex items-start justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+            <i data-lucide="book-open-text" class="w-3.5 h-3.5"></i>
+            <span id="modal-badge">1-Page Topic Summary</span>
+          </div>
+          <h3 id="modal-title" class="font-serif-display text-2xl sm:text-3xl font-bold mt-1 leading-snug"></h3>
+          <p id="modal-subtitle" class="text-sm text-teal-100 mt-1"></p>
+        </div>
+        <button id="btn-close-modal" type="button" aria-label="Close summary" class="shrink-0 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-7 space-y-6">
+        <!-- Core Lesson -->
+        <div class="bg-white rounded-xl border border-[#e7e0d5] p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">Core Message &amp; Synthesis</div>
+          <p id="modal-overview" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Reflection for Teens & Young Adults in the AI Era -->
+        <div class="bg-amber-50/75 rounded-xl border border-amber-200/80 p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2 flex items-center gap-1.5">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            For Teens &amp; Young Adults in the Era of AI
+          </div>
+          <p id="modal-ai-reflection" class="text-sm text-amber-950/90 leading-relaxed"></p>
+        </div>
+
+        <!-- Daily Action Steps -->
+        <div class="bg-white rounded-xl border border-[#e7e0d5] p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-1.5">
+            <i data-lucide="check-square" class="w-3.5 h-3.5 text-teal-700"></i>
+            Three Practical Steps to Try Today
+          </div>
+          <ol id="modal-steps" class="space-y-2.5 text-sm text-slate-700 list-decimal list-inside"></ol>
+        </div>
+
+        <!-- Quranic Ayah References -->
+        <div>
+          <h4 class="text-sm font-bold text-teal-950 mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="book-marked" class="w-4 h-4 text-teal-700"></i>
+            Qur'anic Ayah References
+          </h4>
+          <div id="modal-quran" class="space-y-3"></div>
+        </div>
+
+        <!-- Hadith References -->
+        <div>
+          <h4 class="text-sm font-bold text-amber-950 mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="quote" class="w-4 h-4 text-amber-600"></i>
+            Prophetic Hadith References
+          </h4>
+          <div id="modal-hadith" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Navigation -->
+      <div class="bg-white border-t border-[#e7e0d5] px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <button id="btn-modal-prev" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-300 text-xs sm:text-sm font-medium text-slate-700 hover:bg-stone-50 transition">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          Previous Theme
+        </button>
+
+        <button id="btn-modal-done" type="button" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs sm:text-sm font-semibold text-slate-800 transition">
+          Back to Summary
+        </button>
+
+        <button id="btn-modal-next" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-700 text-white text-xs sm:text-sm font-semibold hover:bg-teal-800 transition">
+          Next Theme
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact Verified Sources Footer -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-8 pt-4">
+    <div class="bg-white/85 rounded-xl border border-[#e7e0d5] px-4 py-3 text-xs text-slate-600">
+      <div class="font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5">
+        <i data-lucide="link-2" class="w-3.5 h-3.5 text-teal-700"></i>
+        Grounded in Verified Sources from Your Brief &amp; Scriptural References
+      </div>
+      <div class="flex flex-wrap gap-x-4 gap-y-1">
+        <a href="https://www.islamland.com/uploads/books/en_Do_not_be_Sad.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-teal-800 underline decoration-stone-300">[S1] Full Book PDF (IslamLand)</a>
+        <a href="https://idara.com/downloads/DontBeSad.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-teal-800 underline decoration-stone-300">[S2] Author's Preface PDF (Idara)</a>
+        <a href="https://iiph.com/product/don-t-be-sad/" target="_blank" rel="noopener noreferrer" class="hover:text-teal-800 underline decoration-stone-300">[S3] IIPH Official Page</a>
+        <a href="https://www.isip.foundation/dont-be-sad-%D9%84%D8%A7-%D8%AA%D8%AD%D8%B2%D9%86/" target="_blank" rel="noopener noreferrer" class="hover:text-teal-800 underline decoration-stone-300">[S4] ISIP Psychology Reflections</a>
+        <a href="https://www.youtube.com/watch?v=8VyBAzex_bE" target="_blank" rel="noopener noreferrer" class="hover:text-teal-800 underline decoration-stone-300">[S5] YouTube Chapter Reading</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==============================
+    // BOOK SUMMARY DATA + 1-PAGE SUMMARIES
+    // ==============================
+    const SUMMARY_THEMES = [
+      {
+        id: "theme1",
+        title: "1. Live Within the Boundaries of Today",
+        subtitle: "Release yesterday's regret and tomorrow's unseen worry",
+        icon: "sun",
+        accent: "teal",
+        body: "Yesterday is gone and tomorrow is unseen. Grieving past mistakes or fearing future unknowns wastes the only moment you actually hold—today. Invest energy in today's prayer, duties, and good character.",
+        refs: "Brief [S1, S2, S4] · Qur'an 9:40 · 3:139",
+        overview: "One of Dr. 'A'id al-Qarni's most repeated remedies is to divide your life into a single day: today. Replaying what already happened cannot change a single outcome, and carrying next year's anxieties into this morning only steals your present energy. By honoring today's prayer, work, kindness, and learning, yesterday loses its sting and tomorrow takes care of itself with Allah's permission [S1, S2, S4].",
+        aiReflection: "In the AI era, teenagers and young adults constantly feel pressured to predict the future—which careers will change, which skills will matter, or what everyone else is already achieving online. Don't Be Sad reminds you that no algorithm controls your tomorrow; your real strength is mastering today's focus, character, and honest effort.",
+        steps: [
+          "Write down one meaningful task you can finish today instead of listing ten future worries.",
+          "When you catch yourself replaying a past mistake, name the lesson once and consciously move forward.",
+          "End the night with a short check-in: 'Did I pray, treat my family well, and learn something good today?'"
+        ],
+        quran: [
+          {
+            source: "Surah At-Tawbah 9:40",
+            quote: "“Do not grieve; indeed, Allah is with us.”",
+            note: "Spoken in the cave during the migration, teaching believers to stay present and tranquil rather than letting fear turn into despair."
+          },
+          {
+            source: "Surah Al-Imran 3:139",
+            quote: "“So do not weaken and do not grieve, and you will be superior if you are [true] believers.”",
+            note: "After a real setback at Uhud, the Qur'an redirects attention away from past loss toward steady faith."
+          }
+        ],
+        hadith: [
+          {
+            source: "Sahih al-Bukhari (Hadith Qudsi)",
+            quote: "“I am just as My slave thinks I am, and I am with him if he remembers Me.”",
+            note: "Anchors your mind in hopeful presence and remembrance of Allah rather than anxious forecasting."
+          },
+          {
+            source: "Sahih Muslim",
+            quote: "“A strong believer is better and more beloved to Allah than a weak believer, and there is good in everyone.”",
+            note: "Encourages purposeful, energetic action in the present day rather than helpless worry."
+          }
+        ]
+      },
+      {
+        id: "theme2",
+        title: "2. Ease After Hardship & Hope",
+        subtitle: "Sorrow is temporary; despair is never the final word",
+        icon: "sunrise",
+        accent: "amber",
+        body: "Hardship is temporary, never permanent. The Qur'an pairs hardship with ease twice in Surah Ash-Sharh (94:5–6) and speaks 'La Tahzan' into moments of real fear—reminding believers that sorrow must never turn into despair.",
+        refs: "Qur'an 94:5–6 · 12:87 · 19:24",
+        overview: "Throughout the Qur'an, 'La Tahzan' (do not grieve) is never spoken into calm, easy moments—it is spoken inside a cave, after a battle, beside a river, and during solitary hardship. The book teaches a crucial distinction: feeling sorrow is human, but surrendering to hopelessness breaks the heart. Every trial has an expiry date, and ease arrives alongside hardship by Allah's promise.",
+        aiReflection: "Online culture often hides struggle and amplifies panic—making every exam setback, rejected application, or awkward social moment feel permanent. This theme reminds young adults that difficult chapters are temporary training grounds, not the end of your story.",
+        steps: [
+          "Pause during a stressful moment and recite Surah Ash-Sharh (94:5–6), noticing ease is promised twice.",
+          "Recall one past difficulty that once felt overwhelming—and how you eventually moved through it.",
+          "Encourage a sibling, friend, or classmate going through a tough week with a hopeful, grounded message."
+        ],
+        quran: [
+          {
+            source: "Surah Ash-Sharh 94:5–6",
+            quote: "“For indeed, with hardship comes ease. Indeed, with hardship will be ease.”",
+            note: "Repeated twice for emphasis: relief is certain and hardship never lasts forever."
+          },
+          {
+            source: "Surah Yusuf 12:87",
+            quote: "“And never give up hope of Allah’s Mercy. Certainly no one despairs of Allah’s Mercy except the people who disbelieve.”",
+            note: "Protects a heavy heart from crossing the line between natural sadness and despair."
+          },
+          {
+            source: "Surah Maryam 19:24",
+            quote: "“But he called her from below her, ‘Do not grieve; your Lord has provided beneath you a stream.’”",
+            note: "Provision and reassurance follow immediately after the command not to grieve."
+          }
+        ],
+        hadith: [
+          {
+            source: "Sahih al-Bukhari",
+            quote: "“No fatigue, nor disease, nor sorrow, nor sadness, nor hurt, nor distress befalls a Muslim, even if it were the prick of a thorn, but that Allah expiates some of his sins for that.”",
+            note: "Even temporary heaviness carries mercy and spiritual reward."
+          },
+          {
+            source: "Jami' at-Tirmidhi (2396) & Ibn Majah (4031)",
+            quote: "“The greatest reward comes with the greatest trial. When Allah loves a people, He tests them…”",
+            note: "Frames hard seasons as moments of elevation and divine care."
+          }
+        ]
+      },
+      {
+        id: "theme3",
+        title: "3. Remembrance of Allah & Prayer",
+        subtitle: "Sakinah (tranquility) for a noisy, restless heart",
+        icon: "heart-handshake",
+        accent: "emerald",
+        body: "An anxious heart finds tranquility (sakinah) through remembrance of Allah (dhikr), prayer (salah), Qur'an recitation, and du'a. Spiritual grounding becomes the primary medicine for emotional turbulence.",
+        refs: "Qur'an 13:28 · 2:153 · 17:82",
+        overview: "Modern life stimulates the mind nonstop while starving the soul. Al-Qarni returns again and again to dhikr (remembrance of Allah), unhurried salah, Qur'an reflection, and sincere du'a as the heart's true sanctuary. Turning to Allah isn't an escape from reality—it is what steadies you so you can face reality with clarity and calm.",
+        aiReflection: "When screens, group chats, and AI feeds keep your mind buzzing late into the night, even five quiet minutes of dhikr or reciting a few verses of the Qur'an resets your nervous system better than endless scrolling ever can.",
+        steps: [
+          "Protect 5 phone-free minutes after Fajr or before sleep for quiet dhikr and Qur'an recitation.",
+          "When stressed before a test or meeting, pause for a brief du'a asking for clarity and ease.",
+          "Use prayer times as natural reset anchors during a busy school or work day."
+        ],
+        quran: [
+          {
+            source: "Surah Ar-Ra'd 13:28",
+            quote: "“Verily, in the remembrance of Allah do hearts find rest.”",
+            note: "Identifies remembrance of Allah as the lasting anchor for anxious hearts."
+          },
+          {
+            source: "Surah Al-Baqarah 2:153",
+            quote: "“O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.”",
+            note: "Pairs steady endurance with prayer as a source of strength and divine companionship."
+          },
+          {
+            source: "Surah Al-Isra 17:82",
+            quote: "“We send down in the Quran that which is healing and a mercy for the believers.”",
+            note: "Describes the Qur'an as spiritual and emotional healing."
+          }
+        ],
+        hadith: [
+          {
+            source: "Sahih al-Bukhari (Hadith Qudsi)",
+            quote: "“I am just as My slave thinks I am, and I am with him if he remembers Me.”",
+            note: "Promises Allah's closeness whenever a believer turns to Him in remembrance."
+          },
+          {
+            source: "Sahih Muslim (2999)",
+            quote: "“How wonderful is the affair of the believer, for his affairs are all good…”",
+            note: "A prayerful, remembering heart stays balanced through both joy and strain."
+          }
+        ]
+      },
+      {
+        id: "theme4",
+        title: "4. Divine Decree (Qadr) & Tawakkul",
+        subtitle: "Do your honest best—then leave the outcome to Allah",
+        icon: "shield-check",
+        accent: "teal",
+        body: "True reliance on Allah (tawakkul) combines responsible human effort with peace over outcomes. Believing that trials purify sins and strengthen the heart frees you from endless 'what if' regret.",
+        refs: "Brief [S1, S2] · Qur'an 65:3 · 2:286",
+        overview: "Belief in Qadr (divine decree) and tawakkul (active reliance on Allah) is one of the book's strongest remedies for perfectionism and regret. It does not mean being passive or lazy—you plan, study, work, and seek wise advice. Once you have done your part, tawakkul lets you release the exhausting illusion that you must control every outcome [S1, S2].",
+        aiReflection: "In a world obsessed with optimization, scores, and instant answers, young people often blame themselves harshly when outcomes surprise them. Qadr gives you emotional breathing room: effort is your duty; results belong to Allah.",
+        steps: [
+          "Separate what you can control (effort, preparation, attitude) from what you cannot (final results, others' reactions).",
+          "After preparing thoroughly for an exam, presentation, or decision, whisper a sincere 'Tawakkaltu 'ala Allah' and rest.",
+          "Replace 'What if I failed because...' with 'What can I learn and trust Allah with next?'"
+        ],
+        quran: [
+          {
+            source: "Surah At-Talaq 65:3",
+            quote: "“And whoever puts his trust in Allah — He is sufficient for him.”",
+            note: "Core verse uniting trust in Allah with freedom from paralyzing worry."
+          },
+          {
+            source: "Surah Al-Baqarah 2:286",
+            quote: "“Allah does not burden a soul beyond that it can bear.”",
+            note: "Assures you that every challenge in your life is proportionate to your strength."
+          },
+          {
+            source: "Surah Al-Qasas 28:7",
+            quote: "“…cast him into the river and do not fear and do not grieve. Indeed, We will return him to you.”",
+            note: "The mother of Musa took brave action while trusting Allah's promise with the outcome."
+          }
+        ],
+        hadith: [
+          {
+            source: "Sahih al-Bukhari (5321)",
+            quote: "“If Allah intends good for someone, then He afflicts him with trials.”",
+            note: "Teaches believers to view decreed hardships through wisdom and growth, not resentment."
+          },
+          {
+            source: "Sahih Muslim (2999)",
+            quote: "“If something good happens to him, he gives thanks… and if something bad happens to him, he bears it with patience, and that is good for him.”",
+            note: "Every decreed season can yield goodness when met with gratitude or patience."
+          }
+        ]
+      },
+      {
+        id: "theme5",
+        title: "5. Gratitude (Shukr) Over Envy",
+        subtitle: "Count existing blessings instead of comparing highlight reels",
+        icon: "sparkles",
+        accent: "amber",
+        body: "Instead of fixating on what is missing or envying others, count existing favors—health, sight, sustenance, and faith—and compare trials with steeper hardships. Gratitude restores perspective immediately.",
+        refs: "Brief [S1] · Qur'an 14:7 · 4:147",
+        overview: "Sadness often grows when we treat ordinary blessings as invisible while magnifying one missing thing. Dr. al-Qarni urges readers to keep an active inventory of Allah's favors—your health, sight, family, safety, sustenance, and faith [S1]. When you compare your difficulties against steeper hardships rather than envying others, contentment quickly returns.",
+        aiReflection: "Social media algorithms are built to spark comparison—showing someone else's best moment while you live your ordinary Tuesday. Gratitude breaks that spell and helps teens appreciate their real-world blessings and family right in front of them.",
+        steps: [
+          "At dinner with family, invite everyone to name 3 small blessings from the day—health, food, laughter, or learning.",
+          "Mute or unfollow accounts that consistently trigger envy or make you feel 'not enough.'",
+          "Say a sincere 'thank you' aloud to a parent, sibling, spouse, or friend who helped you today."
+        ],
+        quran: [
+          {
+            source: "Surah Ibrahim 14:7",
+            quote: "“If you are grateful, I will surely increase you [in favor]…”",
+            note: "Gratitude creates a virtuous cycle of inner contentment and added blessings."
+          },
+          {
+            source: "Surah An-Nisa 4:147",
+            quote: "“What would Allah do with your punishment if you are grateful and believe? And ever is Allah Appreciative and Knowing.”",
+            note: "Links faith and gratitude directly with mercy and reassurance."
+          },
+          {
+            source: "Surah Luqman 31:12",
+            quote: "“Be grateful to Allah. And whoever is grateful, it is only for their own good.”",
+            note: "Reminds us that practicing gratitude heals our own hearts first."
+          }
+        ],
+        hadith: [
+          {
+            source: "Jami' at-Tirmidhi",
+            quote: "“He who is not grateful to people is not grateful to Allah.”",
+            note: "Makes appreciation inside families and friendships a core expression of faith."
+          },
+          {
+            source: "Sahih Muslim (2999)",
+            quote: "“If something good happens to him, he gives thanks to Allah, thus there is good for him in it.”",
+            note: "Turns even ordinary moments of ease into lasting spiritual reward."
+          }
+        ]
+      },
+      {
+        id: "theme6",
+        title: "6. Ignore Criticism & Do Good",
+        subtitle: "Guard your peace, stay purposeful, and turn setbacks into growth",
+        icon: "leaf",
+        accent: "emerald",
+        body: "Unfair criticism and malicious gossip disturb calm only if you entertain them. Avoid idleness with meaningful work, help others generously, and convert adversity ('lemons') into growth.",
+        refs: "Brief [S1, S4] · Qur'an 43:68 · 48:4",
+        overview: "Emotional self-control is the everyday shield of a happy life. The book advises refusing to waste energy on rumors, petty arguments, or unfair critics [S1, S4]. Instead, fill idle hours with meaningful learning, useful work, and quiet acts of kindness—because serving others lifts sadness from your own heart and turns life's 'lemons' into growth.",
+        aiReflection: "In an era of comment sections, group drama, and instant judgment, protecting your peace is a superpower. You do not owe every harsh comment a reply—save your energy for building real skills, kindness, and character.",
+        steps: [
+          "Use the '24-hour pause' before reacting to a hurtful comment, text, or misunderstanding.",
+          "Replace 20 minutes of idle scrolling with a real craft, reading, exercise, or helping someone at home.",
+          "When facing a setback, write down one practical skill or empathy lesson you can grow from it."
+        ],
+        quran: [
+          {
+            source: "Surah Az-Zukhruf 43:68",
+            quote: "“O My servants, no fear will there be concerning you this Day, nor will you grieve.”",
+            note: "Reminds believers to rise above passing worldly criticism with an eternal horizon."
+          },
+          {
+            source: "Surah Al-Fath 48:4",
+            quote: "“He is the One who sent down tranquility into the hearts of the believers so they would increase in faith…”",
+            note: "Inner composure and calm are gifts strengthened through faith and steady action."
+          }
+        ],
+        hadith: [
+          {
+            source: "Sahih Muslim",
+            quote: "“A strong believer is better and more beloved to Allah than a weak believer, and there is good in everyone.”",
+            note: "Calls believers toward resilience, self-discipline, and constructive work."
+          },
+          {
+            source: "Sahih Muslim (2822)",
+            quote: "“Paradise is surrounded by hardships and the Hellfire is surrounded by desires.”",
+            note: "Encourages choosing patience, dignity, and purposeful effort over impulsive reactions."
+          }
+        ]
+      }
+    ];
+
+    const SCRIPTURAL_REFS = [
+      {
+        type: "quran",
+        source: "Surah At-Tawbah 9:40",
+        theme: "La Tahzan · Tranquility",
+        quote: "“Do not grieve; indeed, Allah is with us.”",
+        note: "Spoken during the migration in the cave, accompanied by sakinah (tranquility)—the namesake verse of the book."
+      },
+      {
+        type: "quran",
+        source: "Surah Ash-Sharh 94:5–6",
+        theme: "Hope & Relief",
+        quote: "“For indeed, with hardship comes ease. Indeed, with hardship will be ease.”",
+        note: "Repeated twice for certainty: difficulties are temporary and relief follows trial."
+      },
+      {
+        type: "quran",
+        source: "Surah Ar-Ra'd 13:28",
+        theme: "Inner Peace",
+        quote: "“Verily, in the remembrance of Allah do hearts find rest.”",
+        note: "Highlights dhikr and spiritual connection as the lasting remedy for restlessness and worry."
+      },
+      {
+        type: "quran",
+        source: "Surah Al-Imran 3:139",
+        theme: "Resilience After Setback",
+        quote: "“So do not weaken and do not grieve, and you will be superior if you are [true] believers.”",
+        note: "Revealed after the losses at Uhud—tying long-term standing to faith rather than a single setback."
+      },
+      {
+        type: "quran",
+        source: "Surah Al-Baqarah 2:286",
+        theme: "Capacity & Comfort",
+        quote: "“Allah does not burden a soul beyond that it can bear.”",
+        note: "Reassures the overwhelmed reader that no assigned test exceeds their God-given capacity."
+      },
+      {
+        type: "quran",
+        source: "Surah At-Talaq 65:3",
+        theme: "Tawakkul (Reliance)",
+        quote: "“And whoever puts his trust in Allah — He is sufficient for him.”",
+        note: "Pairs sincere effort with peace of mind over uncontrollable outcomes."
+      },
+      {
+        type: "quran",
+        source: "Surah Ibrahim 14:7",
+        theme: "Gratitude (Shukr)",
+        quote: "“If you are grateful, I will surely increase you [in favor]…”",
+        note: "Frames gratitude as a virtuous cycle that multiplies contentment and blessings."
+      },
+      {
+        type: "quran",
+        source: "Surah Yusuf 12:87",
+        theme: "Never Despair",
+        quote: "“And never give up hope of Allah’s Mercy. Certainly no one despairs of Allah’s Mercy except the people who disbelieve.”",
+        note: "Draws a firm line between natural human sorrow and losing hope in Allah's mercy."
+      },
+      {
+        type: "hadith",
+        source: "Sahih Muslim (2999)",
+        theme: "Gratitude & Patience",
+        quote: "“How wonderful is the affair of the believer, for his affairs are all good… If something good happens, he gives thanks; if something bad happens, he bears it with patience, and that is good for him.”",
+        note: "Transforms both ease and adversity into spiritual victory for the believer."
+      },
+      {
+        type: "hadith",
+        source: "Sahih al-Bukhari",
+        theme: "Meaning in Sorrow",
+        quote: "“No fatigue, nor disease, nor sorrow, nor sadness, nor hurt, nor distress befalls a Muslim, even if it were the prick of a thorn, but that Allah expiates some of his sins for that.”",
+        note: "Assures believers that even minor distresses carry mercy and purification."
+      },
+      {
+        type: "hadith",
+        source: "Sahih al-Bukhari (5321)",
+        theme: "Purpose of Trials",
+        quote: "“If Allah intends good for someone, then He afflicts him with trials.”",
+        note: "Reframes hardship as a sign of care and growth rather than abandonment."
+      },
+      {
+        type: "hadith",
+        source: "Jami' at-Tirmidhi (2396) & Ibn Majah (4031)",
+        theme: "Reward & Contentment",
+        quote: "“The greatest reward comes with the greatest trial. When Allah loves a people, He tests them…”",
+        note: "Encourages acceptance and composure during life's heaviest tests."
+      },
+      {
+        type: "hadith",
+        source: "Sahih al-Bukhari (Hadith Qudsi)",
+        theme: "Positive Expectation",
+        quote: "“I am just as My slave thinks I am, and I am with him if he remembers Me.”",
+        note: "Inspires husn al-zann—maintaining hopeful, trusting thoughts about Allah."
+      },
+      {
+        type: "hadith",
+        source: "Jami' at-Tirmidhi",
+        theme: "Everyday Gratitude",
+        quote: "“He who is not grateful to people is not grateful to Allah.”",
+        note: "Connects spiritual thankfulness with appreciating family and community kindness."
+      }
+    ];
+
+    // ==============================
+    // MIND MAP DATA (FROM USER BRIEF)
+    // ==============================
+    const ROOT_NODE = {
+      id: "root",
+      badge: "Central Thesis",
+      title: "Don't Be Sad (La Tahzan)",
+      summary: "A collection of short spiritual and practical essays by Dr. 'A'id ibn 'Abdullah al-Qarni combining Qur'anic verses, Prophetic traditions (Sunnah), and historical anecdotes from Muslim and non-Muslim figures to replace grief, regret, and future anxiety with inner equilibrium, gratitude, and purposeful action.",
+      takeaway: "Peace of mind comes from living within the boundaries of today, entrusting uncontrollable outcomes to Allah while doing your best, counting existing blessings, and refusing to let trivialities or criticism disturb inner calm.",
+      citations: "S1, S2, S3, S4"
+    };
+
+    const MINDMAP_PILLARS = [
+      {
+        id: "p1",
+        color: "teal",
+        badge: "Pillar 1",
+        title: "Live Within Today",
+        summary: "Yesterday cannot be undone and tomorrow is unseen. Focusing your energy on today's duties, worship, and character lifts the weight of regret and future anxiety.",
+        takeaway: "When overwhelmed, ask: 'What is the one good duty I can complete today?' Let go of replaying past mistakes or borrowing worry from tomorrow.",
+        citations: "S1, S2, S4",
+        children: [
+          {
+            id: "p1c1",
+            badge: "Focus on Now",
+            title: "Leave Yesterday Behind",
+            summary: "Regretting events that cannot be undone drains emotional energy needed for present growth and peace of mind.",
+            takeaway: "Acknowledge the lesson, then close the door on past regret.",
+            citations: "S1, S2, S4"
+          },
+          {
+            id: "p1c2",
+            badge: "Daily Discipline",
+            title: "Prioritize Today's Duties & Character",
+            summary: "Because tomorrow is unseen, the healthiest investment of energy is today's worship, responsibilities, and good character.",
+            takeaway: "Break big worries into small, meaningful actions you can finish before sunset.",
+            citations: "S1, S2, S4"
+          }
+        ]
+      },
+      {
+        id: "p2",
+        color: "amber",
+        badge: "Pillar 2",
+        title: "Faith & Pre-Ordainment (Qadr)",
+        summary: "Combine sincere reliance on Allah (tawakkul) with productive effort. Trials and hardships are not meaningless—they purify and strengthen the heart.",
+        takeaway: "Do your absolute best with the means available, then entrust the uncontrollable outcome to Allah.",
+        citations: "S1, S2",
+        children: [
+          {
+            id: "p2c1",
+            badge: "Active Trust",
+            title: "Tawakkul + Productive Effort",
+            summary: "Reliance on Allah (tawakkul) goes hand in hand with responsible action, not passivity.",
+            takeaway: "Prepare thoroughly for exams, work, or family matters, then sleep peacefully leaving the outcome to Allah.",
+            citations: "S1, S2"
+          },
+          {
+            id: "p2c2",
+            badge: "Reframing Trials",
+            title: "Hardship Strengthens the Heart",
+            summary: "Viewing challenges through the lens of faith and Qadr turns hardship into a process that purifies and builds resilience.",
+            takeaway: "Ask 'How is this challenge strengthening me?' instead of 'Why is this happening to me?'",
+            citations: "S1, S2"
+          }
+        ]
+      },
+      {
+        id: "p3",
+        color: "emerald",
+        badge: "Pillar 3",
+        title: "Gratitude & Perspective",
+        summary: "Count the favors you already possess—health, sight, sustenance, and faith—and compare trials against steeper hardships instead of envying others.",
+        takeaway: "Envy steals joy; gratitude immediately restores perspective by highlighting what is already working in your life.",
+        citations: "S1",
+        children: [
+          {
+            id: "p3c1",
+            badge: "Inventory Blessings",
+            title: "Count Existing Favors",
+            summary: "Reflecting on blessings such as health, sight, sustenance, and faith shifts the mind away from scarcity.",
+            takeaway: "Try naming three everyday blessings together at the dinner table.",
+            citations: "S1"
+          },
+          {
+            id: "p3c2",
+            badge: "Healthy Comparison",
+            title: "Avoid Envy & Gain Perspective",
+            summary: "Comparing your trials against steeper hardships builds contentment, while envying others breeds needless sadness.",
+            takeaway: "Measure progress against your own journey, not someone else's highlight reel.",
+            citations: "S1"
+          }
+        ]
+      },
+      {
+        id: "p4",
+        color: "slate",
+        badge: "Pillar 4",
+        title: "Emotional Self-Control",
+        summary: "Protect inner calm by ignoring malicious gossip, avoiding idleness through meaningful work, and converting adversity ('lemons') into growth.",
+        takeaway: "Guard your attention: what you refuse to entertain loses its power to disturb your peace.",
+        citations: "S1, S4",
+        children: [
+          {
+            id: "p4c1",
+            badge: "Guard Your Peace",
+            title: "Ignore Malicious Gossip & Criticism",
+            summary: "Refusing to let trivialities, rumors, or unfair criticism dictate your mood preserves emotional equilibrium.",
+            takeaway: "Pause before reacting to harsh words; choose dignity and calm.",
+            citations: "S1, S4"
+          },
+          {
+            id: "p4c2",
+            badge: "Constructive Action",
+            title: "Avoid Idleness with Meaningful Work",
+            summary: "Idle time gives anxious thoughts room to grow. Engaging in purposeful work channels energy positively.",
+            takeaway: "Replace aimless scrolling with a small skill, reading, or helping someone.",
+            citations: "S1, S4"
+          },
+          {
+            id: "p4c3",
+            badge: "Resilience Mindset",
+            title: "Turn Adversity ('Lemons') into Growth",
+            summary: "Setbacks can be converted into learning, empathy, and strength rather than prolonged despair.",
+            takeaway: "Look for one useful skill or perspective hidden inside a tough day.",
+            citations: "S1, S4"
+          }
+        ]
+      }
+    ];
+
+    // ==============================
+    // FLASHCARDS DATA
+    // ==============================
+    const INITIAL_FLASHCARDS = [
+      {
+        id: "fc1",
+        category: "Book Metadata",
+        front: "Who wrote Don't Be Sad (La Tahzan), and who translated the IIPH English edition?",
+        back: "Written by Dr. 'A'id ibn 'Abdullah al-Qarni (PhD in Hadith Sciences) and translated by Faisal ibn Muhammad Shafeeq. Published by IIPH (4th ed., 2011; 464 pages).",
+        citations: "S1, S3"
+      },
+      {
+        id: "fc2",
+        category: "Central Thesis",
+        front: "What is the central thesis of Don't Be Sad?",
+        back: "Peace of mind comes from living within today's boundaries, entrusting uncontrollable outcomes to Allah while doing your best, counting existing blessings, and refusing to let trivialities or criticism disturb inner calm.",
+        citations: "S1, S2, S4"
+      },
+      {
+        id: "fc3",
+        category: "Style & Sources",
+        front: "What three kinds of material does the book blend in its essays?",
+        back: "It blends Qur'anic verses, Prophetic traditions (Sunnah), and historical anecdotes from both Muslim and non-Muslim figures.",
+        citations: "S1, S2, S3"
+      },
+      {
+        id: "fc4",
+        category: "Pillar 1 · Time",
+        front: "Why does the book urge readers to 'Live Within Today'?",
+        back: "Because yesterday cannot be undone and tomorrow is unseen—focusing on today's duties, worship, and character prevents regret and future anxiety.",
+        citations: "S1, S2, S4"
+      },
+      {
+        id: "fc5",
+        category: "Pillar 2 · Faith",
+        front: "What does tawakkul mean in the context of Faith & Pre-Ordainment (Qadr)?",
+        back: "Sincere reliance on Allah combined with productive effort—knowing that uncontrollable outcomes belong to Allah and hardship purifies and strengthens the heart.",
+        citations: "S1, S2"
+      },
+      {
+        id: "fc6",
+        category: "Pillar 3 · Gratitude",
+        front: "How should readers practice Gratitude & Perspective when facing trials?",
+        back: "Count existing favors—such as health, sight, sustenance, and faith—and compare trials against steeper hardships rather than envying others.",
+        citations: "S1"
+      },
+      {
+        id: "fc7",
+        category: "Pillar 4 · Self-Control",
+        front: "Name three habits the book recommends for Emotional Self-Control.",
+        back: "1) Ignore malicious gossip and unfair criticism. 2) Avoid idleness through meaningful work. 3) Convert adversity ('lemons') into personal growth.",
+        citations: "S1, S4"
+      },
+      {
+        id: "fc8",
+        category: "Key Verse",
+        front: "Which Surah and Ayah contains the namesake phrase 'Do not grieve; indeed, Allah is with us'?",
+        back: "Surah At-Tawbah (9:40), spoken during the migration in the cave and accompanied by sakinah (tranquility).",
+        citations: "Qur'an 9:40"
+      }
+    ];
+
+    // ==============================
+    // QUIZ BANK (20 QUESTIONS: 10 BEGINNER + 10 ADVANCED)
+    // ==============================
+    const QUIZ_BANK = {
+      beginner: [
+        {
+          pillar: "Book Metadata",
+          question: "What is the Arabic title of Dr. 'A'id al-Qarni's book Don't Be Sad?",
+          options: ["Sabr Jamil", "La Tahzan", "Tawakkul", "Sakinah"],
+          correct: 1,
+          explanation: "The original Arabic title is La Tahzan, meaning 'Do not grieve' or 'Don't be sad' [S1, S3]."
+        },
+        {
+          pillar: "Central Thesis",
+          question: "Which types of examples does Dr. 'A'id al-Qarni combine in Don't Be Sad?",
+          options: [
+            "Only modern clinical psychology case studies",
+            "Qur'anic verses, Prophetic traditions (Sunnah), and historical anecdotes from Muslim and non-Muslim figures",
+            "Fictional parables written exclusively for children",
+            "Statistical charts and economic forecasts"
+          ],
+          correct: 1,
+          explanation: "The book blends Qur'anic verses, Prophetic traditions (Sunnah), and historical anecdotes from both Muslim and non-Muslim figures [S1, S2, S3]."
+        },
+        {
+          pillar: "Live Within Today",
+          question: "According to the 'Live Within Today' pillar, where should you focus your energy?",
+          options: [
+            "Replaying yesterday's mistakes mentally",
+            "Worrying about every unseen detail of tomorrow",
+            "Today's duties, worship, and character",
+            "Avoiding responsibilities until worries disappear"
+          ],
+          correct: 2,
+          explanation: "Yesterday cannot be undone and tomorrow is unseen, so the book urges focusing on today's duties, worship, and character [S1, S2, S4]."
+        },
+        {
+          pillar: "Faith & Qadr",
+          question: "How does Don't Be Sad describe tawakkul (reliance on Allah)?",
+          options: [
+            "Avoid making plans or taking any action",
+            "Combine sincere reliance on Allah with productive effort",
+            "Rely only on human effort and ignore faith",
+            "Expect life to never contain hardship"
+          ],
+          correct: 1,
+          explanation: "Tawakkul means combining sincere reliance on Allah with productive effort, trusting that hardship purifies and strengthens the heart [S1, S2]."
+        },
+        {
+          pillar: "Gratitude & Perspective",
+          question: "Which favors does the book remind readers to count?",
+          options: [
+            "Only luxury items and savings",
+            "Health, sight, sustenance, and faith",
+            "Social media followers and awards",
+            "How many vacations one has taken"
+          ],
+          correct: 1,
+          explanation: "Counting existing favors—health, sight, sustenance, and faith—helps replace envy and scarcity thinking with gratitude [S1]."
+        },
+        {
+          pillar: "Emotional Self-Control",
+          question: "What does the book advise regarding malicious gossip and unfair criticism?",
+          options: [
+            "Respond immediately to every rumor",
+            "Spend hours analyzing what critics think",
+            "Ignore malicious gossip and protect your inner calm",
+            "Memorize every insult to motivate revenge"
+          ],
+          correct: 2,
+          explanation: "Emotional self-control teaches refusing to let trivialities, rumors, or malicious criticism disturb your inner calm [S1, S4]."
+        },
+        {
+          pillar: "Constructive Action",
+          question: "What is the recommended cure for idleness, which feeds anxious thoughts?",
+          options: [
+            "Endless scrolling online",
+            "Engaging in meaningful, purposeful work",
+            "Sleeping throughout the entire day",
+            "Waiting for motivation before acting"
+          ],
+          correct: 1,
+          explanation: "Avoiding idleness through meaningful work channels energy constructively and leaves less room for sadness [S1, S4]."
+        },
+        {
+          pillar: "Hope & Relief",
+          question: "According to Surah Ash-Sharh (94:5–6), how many times is the promise of ease after hardship repeated?",
+          options: ["Once", "Twice", "Three times", "Four times"],
+          correct: 1,
+          explanation: "Surah Ash-Sharh repeats twice: 'For indeed, with hardship comes ease. Indeed, with hardship will be ease' (94:5–6) to emphasize certainty."
+        },
+        {
+          pillar: "Inner Peace",
+          question: "What brings lasting rest to restless hearts according to Surah Ar-Ra'd (13:28)?",
+          options: [
+            "Accumulating wealth",
+            "Winning every argument",
+            "The remembrance of Allah",
+            "Avoiding all people permanently"
+          ],
+          correct: 2,
+          explanation: "Surah Ar-Ra'd (13:28) states: 'Verily, in the remembrance of Allah do hearts find rest.'"
+        },
+        {
+          pillar: "Everyday Reading",
+          question: "What is the recommended way to read Don't Be Sad for lasting benefit?",
+          options: [
+            "Finish all 464 pages in one rushed sitting",
+            "Read slowly as a daily companion—one or two short reflections at a time",
+            "Skip all Qur'anic verses and stories",
+            "Read only when everything in life is perfect"
+          ],
+          correct: 1,
+          explanation: "Because it consists of short, soothing essays, reading one or two sections daily makes it a practical companion for reflection."
+        }
+      ],
+      advanced: [
+        {
+          pillar: "Qur'anic Exegesis",
+          question: "In which historical context does Surah At-Tawbah (9:40) state 'Do not grieve; indeed, Allah is with us'?",
+          options: [
+            "After the Treaty of Hudaybiyyah",
+            "In the cave during the migration, when Allah sent down sakinah (tranquility)",
+            "During the Farewell Pilgrimage",
+            "While building Masjid al-Quba"
+          ],
+          correct: 1,
+          explanation: "Surah At-Tawbah (9:40) captures the moment in the cave during the migration, reassuring Abu Bakr with sakinah (tranquility) amid real danger."
+        },
+        {
+          pillar: "Qur'anic Usage",
+          question: "Which Surah addresses the believers with 'Do not weaken and do not grieve' immediately after the setback at Uhud?",
+          options: [
+            "Surah Al-Imran (3:139)",
+            "Surah Al-Baqarah (2:153)",
+            "Surah Yusuf (12:87)",
+            "Surah Az-Zukhruf (43:68)"
+          ],
+          correct: 0,
+          explanation: "Surah Al-Imran (3:139) follows Uhud, addressing the community collectively and tying ultimate standing to faith rather than a single loss."
+        },
+        {
+          pillar: "Prophetic Comfort",
+          question: "In the Qur'an, to which two women facing isolation or extreme fear is the phrase 'La Tahzan' (Do not grieve) directly addressed?",
+          options: [
+            "Asiyah and Khadijah",
+            "Maryam (19:24) and the mother of Musa (28:7)",
+            "Hajar and Sarah",
+            "Bilqis and Maryam"
+          ],
+          correct: 1,
+          explanation: "Allah comforts Maryam after giving birth alone (19:24) and instructs the mother of Musa to release him into the river without grief (28:7)."
+        },
+        {
+          pillar: "Hadith Analysis",
+          question: "What dual response defines 'the wonderful affair of the believer' in Sahih Muslim (2999)?",
+          options: [
+            "Silence during ease and complaint during hardship",
+            "Gratitude during good fortune and patience during hardship—both being good for the believer",
+            "Isolation during ease and celebration during hardship",
+            "Seeking wealth in youth and solitude in old age"
+          ],
+          correct: 1,
+          explanation: "Sahih Muslim (2999) explains that everything is good for the believer: giving thanks in delight and bearing harm with patience."
+        },
+        {
+          pillar: "Hadith · Purification",
+          question: "According to Sahih al-Bukhari, what happens when even a minor distress—like the prick of a thorn—befalls a Muslim?",
+          options: [
+            "It has no spiritual significance",
+            "Allah expiates some of their sins through it",
+            "It proves their faith is weak",
+            "It requires paying a financial penalty"
+          ],
+          correct: 1,
+          explanation: "The Prophet ﷺ taught in Sahih al-Bukhari that fatigue, sorrow, hurt, or even a thorn prick expiates sins for a Muslim."
+        },
+        {
+          pillar: "Tawakkul & Sufficiency",
+          question: "Which verse explicitly assures believers that 'whoever puts his trust in Allah — He is sufficient for him'?",
+          options: [
+            "Surah At-Talaq (65:3)",
+            "Surah Ibrahim (14:7)",
+            "Surah Al-Imran (3:139)",
+            "Surah Al-Qasas (28:7)"
+          ],
+          correct: 0,
+          explanation: "Surah At-Talaq (65:3) links reliance on Allah (tawakkul) directly with divine sufficiency."
+        },
+        {
+          pillar: "Hadith Qudsi",
+          question: "What mindset toward Allah is fostered by the Hadith Qudsi in Sahih al-Bukhari: 'I am just as My slave thinks I am'?",
+          options: [
+            "Fatalistic despair",
+            "Husn al-zann—maintaining positive, trusting expectation in Allah while remembering Him",
+            "Overconfidence without worship",
+            "Avoiding du'a during trials"
+          ],
+          correct: 1,
+          explanation: "The Hadith Qudsi encourages husn al-zann (thinking well of Allah) and remembering Him, cultivating hope rather than despair."
+        },
+        {
+          pillar: "Gratitude & Community",
+          question: "Which Hadith collection records the principle 'He who is not grateful to people is not grateful to Allah'?",
+          options: [
+            "Muwatta Malik",
+            "Jami' at-Tirmidhi",
+            "Sahih Ibn Khuzaymah only",
+            "Sunan ad-Darimi only"
+          ],
+          correct: 1,
+          explanation: "Recorded in Jami' at-Tirmidhi, this narration links vertical gratitude to Allah with horizontal appreciation for people's kindness."
+        },
+        {
+          pillar: "Nuance: Sorrow vs Despair",
+          question: "Which Surah warns that 'no one despairs of Allah's Mercy except the people who disbelieve' (12:87)?",
+          options: [
+            "Surah At-Tawbah",
+            "Surah Yusuf",
+            "Surah Ash-Sharh",
+            "Surah Al-Baqarah"
+          ],
+          correct: 1,
+          explanation: "Surah Yusuf (12:87) teaches that while human sorrow is natural, surrendering to permanent despair violates trust in Allah's mercy."
+        },
+        {
+          pillar: "Synthesis & Edition Details",
+          question: "According to the book's IIPH English edition metadata and brief, which statement is accurate?",
+          options: [
+            "Translated by Faisal ibn Muhammad Shafeeq; author holds a PhD in Hadith Sciences; blends spiritual & practical resilience themes",
+            "Written as a purely secular self-help manual with no scriptural citations",
+            "Originally authored in English by an anonymous scholar in 2022",
+            "Published exclusively as an audio-only series with no print edition"
+          ],
+          correct: 0,
+          explanation: "Dr. 'A'id al-Qarni holds a PhD in Hadith Sciences, and the IIPH 4th ed. (2011; 464 pp., ISBN 978-603-501-125-9) was translated by Faisal ibn Muhammad Shafeeq [S1, S3]."
+        }
+      ]
+    };
+
+    // ==============================
+    // STATE
+    // ==============================
+    let activeTab = "home";
+    let refFilter = "all";
+    let currentModalThemeIndex = null;
+
+    let expandedPillars = new Set(["p1", "p2"]);
+    let selectedNodeId = "root";
+
+    let flashcards = [...INITIAL_FLASHCARDS];
+    let currentCardIndex = 0;
+    let isCardFlipped = false;
+    let knownCardIds = new Set();
+
+    let currentLevel = "beginner";
+    const quizState = {
+      beginner: { index: 0, score: 0, answers: [], finished: false },
+      advanced: { index: 0, score: 0, answers: [], finished: false }
+    };
+
+    // ==============================
+    // TAB SWITCHING
+    // ==============================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle("bg-white", isActive);
+        btn.classList.toggle("text-teal-900", isActive);
+        btn.classList.toggle("shadow-sm", isActive);
+        btn.classList.toggle("text-teal-100", !isActive);
+        btn.classList.toggle("hover:bg-white/10", !isActive);
+      });
+
+      ["home", "summary", "mindmap", "flashcards", "quiz"].forEach((name) => {
+        const el = document.getElementById(`panel-${name}`);
+        el.classList.toggle("hidden", name !== tabName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll(".brand-home-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab("home"));
+    });
+    document.querySelectorAll(".jump-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.jump));
+    });
+
+    // ==============================
+    // 1-PAGE TOPIC SUMMARY MODAL
+    // ==============================
+    function openThemeModal(index) {
+      currentModalThemeIndex = index;
+      const t = SUMMARY_THEMES[index];
+
+      document.getElementById("modal-badge").textContent = `1-Page Summary · Theme ${index + 1} of ${SUMMARY_THEMES.length}`;
+      document.getElementById("modal-title").textContent = t.title.replace(/^\d+\.\s*/, "");
+      document.getElementById("modal-subtitle").textContent = t.subtitle;
+      document.getElementById("modal-overview").textContent = t.overview;
+      document.getElementById("modal-ai-reflection").textContent = t.aiReflection;
+
+      const stepsEl = document.getElementById("modal-steps");
+      stepsEl.innerHTML = "";
+      t.steps.forEach((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        stepsEl.appendChild(li);
+      });
+
+      const quranEl = document.getElementById("modal-quran");
+      quranEl.innerHTML = "";
+      t.quran.forEach((q) => {
+        const card = document.createElement("div");
+        card.className = "rounded-xl bg-[#f4fbfa] border border-teal-200 p-4";
+        card.innerHTML = `
+          <blockquote class="font-serif-display text-base text-slate-900 leading-relaxed">${q.quote}</blockquote>
+          <div class="text-xs font-bold text-teal-900 mt-2">${q.source}</div>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${q.note}</p>
+        `;
+        quranEl.appendChild(card);
+      });
+
+      const hadithEl = document.getElementById("modal-hadith");
+      hadithEl.innerHTML = "";
+      t.hadith.forEach((h) => {
+        const card = document.createElement("div");
+        card.className = "rounded-xl bg-[#fffaf0] border border-amber-200 p-4";
+        card.innerHTML = `
+          <blockquote class="font-serif-display text-base text-slate-900 leading-relaxed">${h.quote}</blockquote>
+          <div class="text-xs font-bold text-amber-900 mt-2">${h.source}</div>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${h.note}</p>
+        `;
+        hadithEl.appendChild(card);
+      });
+
+      const modal = document.getElementById("topic-modal");
+      modal.classList.remove("hidden");
+      modal.scrollTop = 0;
+      document.body.classList.add("modal-open");
+      lucide.createIcons();
+    }
+
+    function closeThemeModal() {
+      currentModalThemeIndex = null;
+      document.getElementById("topic-modal").classList.add("hidden");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.getElementById("btn-close-modal").addEventListener("click", closeThemeModal);
+    document.getElementById("btn-modal-done").addEventListener("click", closeThemeModal);
+    document.getElementById("topic-modal").addEventListener("click", (e) => {
+      if (e.target.id === "topic-modal") closeThemeModal();
+    });
+    document.getElementById("btn-modal-prev").addEventListener("click", () => {
+      if (currentModalThemeIndex === null) return;
+      const prevIdx = (currentModalThemeIndex - 1 + SUMMARY_THEMES.length) % SUMMARY_THEMES.length;
+      openThemeModal(prevIdx);
+    });
+    document.getElementById("btn-modal-next").addEventListener("click", () => {
+      if (currentModalThemeIndex === null) return;
+      const nextIdx = (currentModalThemeIndex + 1) % SUMMARY_THEMES.length;
+      openThemeModal(nextIdx);
+    });
+
+    // ==============================
+    // BOOK SUMMARY RENDERING
+    // ==============================
+    function renderSummary() {
+      const grid = document.getElementById("summary-themes-grid");
+      grid.innerHTML = "";
+      const accentMap = {
+        teal: "bg-teal-50 text-teal-800 border-teal-200",
+        amber: "bg-amber-50 text-amber-800 border-amber-200",
+        emerald: "bg-emerald-50 text-emerald-800 border-emerald-200"
+      };
+      SUMMARY_THEMES.forEach((t, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "text-left bg-white rounded-2xl border border-[#e7e0d5] shadow-sm hover:shadow-md hover:border-teal-500 transition p-4 sm:p-5 flex flex-col justify-between group";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-teal-900 transition">${t.title}</h4>
+              <span class="shrink-0 w-8 h-8 rounded-lg border flex items-center justify-center ${accentMap[t.accent]}">
+                <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2.5">${t.body}</p>
+          </div>
+          <div class="mt-3.5 pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2 text-[11px] font-semibold">
+            <span class="text-teal-800">${t.refs}</span>
+            <span class="inline-flex items-center gap-1 text-amber-700 group-hover:translate-x-0.5 transition">
+              Read 1-page summary <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </span>
+          </div>
+        `;
+        card.addEventListener("click", () => openThemeModal(idx));
+        grid.appendChild(card);
+      });
+      renderScripturalRefs();
+      lucide.createIcons();
+    }
+
+    function renderScripturalRefs() {
+      const list = document.getElementById("summary-refs-list");
+      list.innerHTML = "";
+      const items = SCRIPTURAL_REFS.filter((r) => refFilter === "all" || r.type === refFilter);
+
+      items.forEach((r) => {
+        const isQuran = r.type === "quran";
+        const card = document.createElement("div");
+        card.className = `rounded-xl border p-4 ${
+          isQuran ? "bg-[#f6fbfa] border-teal-200/80" : "bg-[#fffaf0] border-amber-200/80"
+        }`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+              isQuran ? "bg-teal-100 text-teal-900" : "bg-amber-100 text-amber-900"
+            }">${isQuran ? "Qur'an" : "Hadith"}</span>
+            <span class="text-[11px] font-medium text-slate-500">${r.theme}</span>
+          </div>
+          <blockquote class="font-serif-display text-sm sm:text-base text-slate-900 leading-relaxed">${r.quote}</blockquote>
+          <div class="mt-2.5 text-xs font-bold ${isQuran ? "text-teal-900" : "text-amber-900"}">${r.source}</div>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${r.note}</p>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".ref-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        refFilter = btn.dataset.refFilter;
+        document.querySelectorAll(".ref-filter-btn").forEach((b) => {
+          const active = b.dataset.refFilter === refFilter;
+          b.classList.toggle("bg-white", active);
+          b.classList.toggle("text-teal-900", active);
+          b.classList.toggle("shadow-sm", active);
+          b.classList.toggle("text-slate-600", !active);
+        });
+        renderScripturalRefs();
+      });
+    });
+
+    // ==============================
+    // MIND MAP RENDERING
+    // ==============================
+    const COLOR_STYLES = {
+      teal: {
+        dot: "bg-teal-600",
+        pill: "bg-teal-50 text-teal-800 border-teal-200",
+        activeBorder: "border-teal-600 bg-teal-50/70"
+      },
+      amber: {
+        dot: "bg-amber-600",
+        pill: "bg-amber-50 text-amber-800 border-amber-200",
+        activeBorder: "border-amber-600 bg-amber-50/70"
+      },
+      emerald: {
+        dot: "bg-emerald-600",
+        pill: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        activeBorder: "border-emerald-600 bg-emerald-50/70"
+      },
+      slate: {
+        dot: "bg-slate-600",
+        pill: "bg-slate-100 text-slate-700 border-slate-200",
+        activeBorder: "border-slate-600 bg-slate-50"
+      }
+    };
+
+    function findNodeById(id) {
+      if (id === "root") return ROOT_NODE;
+      for (const p of MINDMAP_PILLARS) {
+        if (p.id === id) return p;
+        for (const c of p.children) {
+          if (c.id === id) return { ...c, takeaway: p.takeaway };
+        }
+      }
+      return ROOT_NODE;
+    }
+
+    function updateDetailPanel() {
+      const node = findNodeById(selectedNodeId);
+      document.getElementById("detail-badge").textContent = node.badge || "Topic";
+      document.getElementById("detail-title").textContent = node.title;
+      document.getElementById("detail-summary").textContent = node.summary;
+      document.getElementById("detail-takeaway").textContent = node.takeaway || ROOT_NODE.takeaway;
+      document.getElementById("detail-citations").textContent = `[${node.citations}]`;
+    }
+
+    function renderMindMap() {
+      const container = document.getElementById("mindmap-pillars");
+      container.innerHTML = "";
+
+      MINDMAP_PILLARS.forEach((pillar) => {
+        const isExpanded = expandedPillars.has(pillar.id);
+        const isSelected = selectedNodeId === pillar.id;
+        const style = COLOR_STYLES[pillar.color];
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "rounded-xl";
+
+        const headerBtn = document.createElement("button");
+        headerBtn.type = "button";
+        headerBtn.className = `w-full text-left px-3.5 py-3 rounded-xl border transition flex items-center justify-between gap-2 ${
+          isSelected ? style.activeBorder + " shadow-sm" : "border-stone-200 bg-stone-50/70 hover:bg-stone-100/70"
+        }`;
+        headerBtn.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-3 h-3 rounded-full shrink-0 ${style.dot}"></span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 truncate">${pillar.title}</div>
+              <div class="text-[11px] text-slate-500">${pillar.children.length} subtopics · [${pillar.citations}]</div>
+            </div>
+          </div>
+          <span class="shrink-0 w-7 h-7 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-slate-500">
+            <i data-lucide="${isExpanded ? "chevron-down" : "chevron-right"}" class="w-4 h-4"></i>
+          </span>
+        `;
+        headerBtn.addEventListener("click", () => {
+          selectedNodeId = pillar.id;
+          if (expandedPillars.has(pillar.id)) {
+            expandedPillars.delete(pillar.id);
+          } else {
+            expandedPillars.add(pillar.id);
+          }
+          renderMindMap();
+          updateDetailPanel();
+        });
+        wrapper.appendChild(headerBtn);
+
+        if (isExpanded) {
+          const childrenDiv = document.createElement("div");
+          childrenDiv.className = "branch-children mt-2 space-y-1.5";
+          pillar.children.forEach((child) => {
+            const childSelected = selectedNodeId === child.id;
+            const cBtn = document.createElement("button");
+            cBtn.type = "button";
+            cBtn.className = `branch-child w-full text-left px-3 py-2 rounded-lg border text-sm transition flex items-center justify-between gap-2 ${
+              childSelected
+                ? style.activeBorder + " font-semibold text-slate-900"
+                : "border-stone-200 bg-white text-slate-700 hover:bg-stone-50"
+            }`;
+            cBtn.innerHTML = `
+              <span class="truncate">${child.title}</span>
+              <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border shrink-0 ${style.pill}">${child.badge}</span>
+            `;
+            cBtn.addEventListener("click", () => {
+              selectedNodeId = child.id;
+              renderMindMap();
+              updateDetailPanel();
+            });
+            childrenDiv.appendChild(cBtn);
+          });
+          wrapper.appendChild(childrenDiv);
+        }
+
+        container.appendChild(wrapper);
+      });
+
+      lucide.createIcons();
+    }
+
+    document.getElementById("root-node-btn").addEventListener("click", () => {
+      selectedNodeId = "root";
+      renderMindMap();
+      updateDetailPanel();
+    });
+
+    document.getElementById("btn-expand-all").addEventListener("click", () => {
+      MINDMAP_PILLARS.forEach((p) => expandedPillars.add(p.id));
+      renderMindMap();
+    });
+
+    document.getElementById("btn-collapse-all").addEventListener("click", () => {
+      expandedPillars.clear();
+      renderMindMap();
+    });
+
+    // ==============================
+    // FLASHCARDS RENDERING
+    // ==============================
+    function renderFlashcard() {
+      const card = flashcards[currentCardIndex];
+      const flipEl = document.getElementById("flashcard");
+      flipEl.classList.toggle("is-flipped", isCardFlipped);
+
+      document.getElementById("card-category").textContent = card.category;
+      document.getElementById("card-front").textContent = card.front;
+      document.getElementById("card-back").textContent = card.back;
+      document.getElementById("card-citations").textContent = `[${card.citations}]`;
+
+      const isKnown = knownCardIds.has(card.id);
+      const pill = document.getElementById("card-known-pill");
+      pill.classList.toggle("hidden", !isKnown);
+      document.getElementById("btn-known-text").textContent = isKnown ? "Known (Undo)" : "Mark as Known";
+      const knownBtn = document.getElementById("btn-toggle-known");
+      knownBtn.classList.toggle("bg-emerald-50", isKnown);
+      knownBtn.classList.toggle("border-emerald-300", isKnown);
+      knownBtn.classList.toggle("text-emerald-900", isKnown);
+      knownBtn.classList.toggle("bg-amber-50", !isKnown);
+      knownBtn.classList.toggle("border-amber-300", !isKnown);
+      knownBtn.classList.toggle("text-amber-900", !isKnown);
+
+      const total = flashcards.length;
+      const mastered = knownCardIds.size;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+      document.getElementById("card-position-label").textContent = `Card ${currentCardIndex + 1} of ${total}`;
+      document.getElementById("card-mastery-label").textContent = `${mastered} of ${total} mastered (${pct}%)`;
+      document.getElementById("card-progress-bar").style.width = `${pct}%`;
+      document.getElementById("tab-mastery-badge").textContent = `${mastered}/${total}`;
+
+      const dots = document.getElementById("card-dots");
+      dots.innerHTML = "";
+      flashcards.forEach((fc, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Go to card ${idx + 1}`);
+        const known = knownCardIds.has(fc.id);
+        let cls = "h-2.5 rounded-full transition-all ";
+        if (idx === currentCardIndex) {
+          cls += "w-7 bg-teal-700";
+        } else if (known) {
+          cls += "w-2.5 bg-emerald-500 hover:bg-emerald-600";
+        } else {
+          cls += "w-2.5 bg-stone-300 hover:bg-stone-400";
+        }
+        dot.className = cls;
+        dot.addEventListener("click", () => {
+          currentCardIndex = idx;
+          isCardFlipped = false;
+          renderFlashcard();
+        });
+        dots.appendChild(dot);
+      });
+
+      lucide.createIcons();
+    }
+
+    function toggleFlip() {
+      isCardFlipped = !isCardFlipped;
+      document.getElementById("flashcard").classList.toggle("is-flipped", isCardFlipped);
+    }
+
+    function goCard(delta) {
+      currentCardIndex = (currentCardIndex + delta + flashcards.length) % flashcards.length;
+      isCardFlipped = false;
+      renderFlashcard();
+    }
+
+    document.getElementById("flashcard").addEventListener("click", toggleFlip);
+    document.getElementById("flashcard").addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+    document.getElementById("btn-prev-card").addEventListener("click", () => goCard(-1));
+    document.getElementById("btn-next-card").addEventListener("click", () => goCard(1));
+    document.getElementById("btn-toggle-known").addEventListener("click", () => {
+      const id = flashcards[currentCardIndex].id;
+      if (knownCardIds.has(id)) {
+        knownCardIds.delete(id);
+      } else {
+        knownCardIds.add(id);
+      }
+      renderFlashcard();
+    });
+    document.getElementById("btn-shuffle-cards").addEventListener("click", () => {
+      for (let i = flashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+      }
+      currentCardIndex = 0;
+      isCardFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById("btn-reset-cards").addEventListener("click", () => {
+      knownCardIds.clear();
+      flashcards = [...INITIAL_FLASHCARDS];
+      currentCardIndex = 0;
+      isCardFlipped = false;
+      renderFlashcard();
+    });
+
+    // Global keyboard shortcuts (Escape closes modal, arrows/space flip flashcards)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && currentModalThemeIndex !== null) {
+        closeThemeModal();
+        return;
+      }
+      if (activeTab !== "flashcards" || currentModalThemeIndex !== null) return;
+      if (e.target.tagName === "BUTTON" && e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (e.key === "ArrowRight") {
+        goCard(1);
+      } else if (e.key === "ArrowLeft") {
+        goCard(-1);
+      } else if (e.key === " " && document.activeElement.id !== "flashcard") {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+
+    // ==============================
+    // QUIZ RENDERING (2 LEVELS x 10 Qs = 20 Qs)
+    // ==============================
+    function updateLevelButtons() {
+      document.querySelectorAll(".level-btn").forEach((btn) => {
+        const lvl = btn.dataset.level;
+        const active = lvl === currentLevel;
+        if (lvl === "beginner") {
+          btn.classList.toggle("bg-teal-50", active);
+          btn.classList.toggle("border-teal-600", active);
+          btn.classList.toggle("shadow-sm", active);
+          btn.classList.toggle("bg-white", !active);
+          btn.classList.toggle("border-stone-200", !active);
+        } else {
+          btn.classList.toggle("bg-amber-50", active);
+          btn.classList.toggle("border-amber-500", active);
+          btn.classList.toggle("shadow-sm", active);
+          btn.classList.toggle("bg-white", !active);
+          btn.classList.toggle("border-stone-200", !active);
+        }
+      });
+
+      document.getElementById("badge-beginner").textContent = `${quizState.beginner.score}/10`;
+      document.getElementById("badge-advanced").textContent = `${quizState.advanced.score}/10`;
+
+      const totalAnswered = quizState.beginner.answers.length + quizState.advanced.answers.length;
+      const totalScore = quizState.beginner.score + quizState.advanced.score;
+      document.getElementById("tab-quiz-badge").textContent =
+        totalAnswered > 0 ? `${totalScore}/20` : "20 Qs";
+    }
+
+    function renderQuiz() {
+      const questions = QUIZ_BANK[currentLevel];
+      const state = quizState[currentLevel];
+      const levelLabel = currentLevel === "beginner" ? "Beginner" : "Advanced";
+
+      updateLevelButtons();
+      document.getElementById("quiz-live-score").textContent = state.score;
+
+      const activeEl = document.getElementById("quiz-active");
+      const resultsEl = document.getElementById("quiz-results");
+
+      if (state.finished) {
+        activeEl.classList.add("hidden");
+        resultsEl.classList.remove("hidden");
+        const pct = Math.round((state.score / questions.length) * 100);
+        document.getElementById("results-level-label").textContent = `${levelLabel} Level Complete`;
+        document.getElementById("results-score-title").textContent = `${state.score} / ${questions.length} (${pct}%)`;
+
+        let msg = "";
+        if (state.score >= 9) {
+          msg = currentLevel === "beginner"
+            ? "Outstanding! You've mastered the core ideas—ready to test yourself on the Advanced level?"
+            : "Exceptional mastery of both the book's themes and its Qur'anic & Hadith foundations!";
+        } else if (state.score >= 6) {
+          msg = "Great job! Review the highlighted explanations below to lock in the remaining details.";
+        } else {
+          msg = "Good start! Revisit the Book Summary and Mind Map tabs, then retake this level anytime.";
+        }
+        document.getElementById("results-message").textContent = msg;
+
+        const switchText = currentLevel === "beginner" ? "Try Advanced Level" : "Back to Beginner Level";
+        document.getElementById("btn-quiz-switch-text").textContent = switchText;
+
+        const review = document.getElementById("results-review");
+        review.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const picked = state.answers[idx];
+          const isCorrect = picked === q.correct;
+          const card = document.createElement("div");
+          card.className = `p-3.5 rounded-xl border text-sm ${
+            isCorrect ? "bg-emerald-50/60 border-emerald-200" : "bg-rose-50/60 border-rose-200"
+          }`;
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2 font-semibold text-slate-900">
+              <span>${idx + 1}. ${q.question}</span>
+              <span class="shrink-0 text-xs px-2 py-0.5 rounded-full ${
+                isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+              }">${isCorrect ? "Correct" : "Review"}</span>
+            </div>
+            <div class="text-xs text-slate-700 mt-1.5 space-y-0.5">
+              ${isCorrect ? "" : `<div>Your answer: <span class="font-medium">${q.options[picked]}</span></div>`}
+              <div>Correct answer: <span class="font-semibold text-emerald-800">${q.options[q.correct]}</span></div>
+              <div class="text-slate-600 pt-1">${q.explanation}</div>
+            </div>
+          `;
+          review.appendChild(card);
+        });
+        lucide.createIcons();
+        return;
+      }
+
+      activeEl.classList.remove("hidden");
+      resultsEl.classList.add("hidden");
+
+      const q = questions[state.index];
+      const alreadyAnswered = typeof state.answers[state.index] === "number";
+      document.getElementById("quiz-step-label").textContent = `${levelLabel} · Question ${state.index + 1} of ${questions.length}`;
+      document.getElementById("quiz-pillar-tag").textContent = q.pillar;
+      document.getElementById("quiz-progress-bar").style.width = `${((state.index + 1) / questions.length) * 100}%`;
+      document.getElementById("quiz-question").textContent = q.question;
+
+      const optionsEl = document.getElementById("quiz-options");
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = alreadyAnswered;
+
+        let classes = "w-full text-left px-4 py-3.5 rounded-xl border text-sm font-medium transition flex items-start gap-3 ";
+        const badgeChar = String.fromCharCode(65 + optIdx);
+
+        if (!alreadyAnswered) {
+          classes += "bg-stone-50/60 border-stone-200 text-slate-800 hover:border-teal-500 hover:bg-teal-50/40";
+        } else if (optIdx === q.correct) {
+          classes += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
+        } else if (optIdx === state.answers[state.index]) {
+          classes += "bg-rose-50 border-rose-400 text-rose-900";
+        } else {
+          classes += "bg-stone-50/40 border-stone-200 text-slate-400";
+        }
+
+        btn.className = classes;
+        btn.innerHTML = `
+          <span class="shrink-0 w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center border ${
+            alreadyAnswered && optIdx === q.correct
+              ? "bg-emerald-600 text-white border-emerald-600"
+              : alreadyAnswered && optIdx === state.answers[state.index]
+              ? "bg-rose-500 text-white border-rose-500"
+              : "bg-white text-slate-600 border-stone-300"
+          }">${badgeChar}</span>
+          <span class="leading-snug pt-0.5">${opt}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          if (typeof state.answers[state.index] === "number") return;
+          state.answers[state.index] = optIdx;
+          if (optIdx === q.correct) state.score += 1;
+          renderQuiz();
+        });
+        optionsEl.appendChild(btn);
+      });
+
+      const feedbackEl = document.getElementById("quiz-feedback");
+      if (alreadyAnswered) {
+        const isCorrect = state.answers[state.index] === q.correct;
+        feedbackEl.classList.remove("hidden");
+        feedbackEl.className = `mt-5 p-4 rounded-xl border text-sm leading-relaxed ${
+          isCorrect
+            ? "bg-emerald-50 border-emerald-200 text-emerald-950"
+            : "bg-amber-50 border-amber-200 text-amber-950"
+        }`;
+        feedbackEl.innerHTML = `
+          <div class="font-bold mb-1">${isCorrect ? "Correct!" : "Not quite — here's the key takeaway:"}</div>
+          <div>${q.explanation}</div>
+        `;
+      } else {
+        feedbackEl.classList.add("hidden");
+      }
+
+      const nextBtn = document.getElementById("btn-quiz-next");
+      nextBtn.disabled = !alreadyAnswered;
+      document.getElementById("btn-quiz-next-text").textContent =
+        state.index === questions.length - 1 ? "See Final Score" : "Next Question";
+
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLevel = btn.dataset.level;
+        renderQuiz();
+      });
+    });
+
+    document.getElementById("btn-quiz-next").addEventListener("click", () => {
+      const state = quizState[currentLevel];
+      const questions = QUIZ_BANK[currentLevel];
+      if (typeof state.answers[state.index] !== "number") return;
+      if (state.index < questions.length - 1) {
+        state.index += 1;
+      } else {
+        state.finished = true;
+      }
+      renderQuiz();
+    });
+
+    function resetCurrentLevel() {
+      quizState[currentLevel] = { index: 0, score: 0, answers: [], finished: false };
+      renderQuiz();
+    }
+
+    document.getElementById("btn-quiz-restart").addEventListener("click", resetCurrentLevel);
+    document.getElementById("btn-quiz-reset-level").addEventListener("click", resetCurrentLevel);
+    document.getElementById("btn-quiz-switch-level").addEventListener("click", () => {
+      currentLevel = currentLevel === "beginner" ? "advanced" : "beginner";
+      renderQuiz();
+    });
+
+    // ==============================
+    // INIT
+    // ==============================
+    renderSummary();
+    renderMindMap();
+    updateDetailPanel();
+    renderFlashcard();
+    renderQuiz();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
